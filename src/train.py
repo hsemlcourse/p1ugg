@@ -8,6 +8,7 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error, root_mean_squared_error
 from lightgbm import LGBMRegressor
 from catboost import CatBoostRegressor
+import joblib
 
 
 def seed_everything(seed=42):
@@ -166,6 +167,14 @@ def main():
         index=False
     )
     print(sorted_table)
+
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    models_dir = os.path.join(current_dir, '..', 'models')
+    os.makedirs(models_dir, exist_ok=True)
+
+    print("\nСохранение модели...")
+    joblib.dump(ridge, os.path.join(models_dir, 'ridge_model.pkl'))
+    print("Готово")
 
 
 if __name__ == '__main__':
